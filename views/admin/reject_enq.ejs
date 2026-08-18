@@ -1,0 +1,58 @@
+       <%-include('header.ejs'); %>
+       
+     <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-title">
+            <h1>Reject Enquiry</h1>
+            <p>Hospital performance insights</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-btn-wrap">
+            <button type="button" class="topbar-btn" data-notifications aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+          </div>
+          <div class="profile-dropdown">
+            <button type="button" class="profile-trigger">
+              <img data-current-user-avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80" alt="" />
+              <span class="profile-name" data-current-user-name>System Admin</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="profile-menu">
+              <div class="profile-menu-header">
+                <strong data-current-user-name>System Admin</strong>
+                <span data-current-user-email>admin@medicare.com</span>
+              </div>
+              <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+              <div class="divider"></div>
+              <a href="login.html" class="danger logout-btn" data-logout="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+                            <table border="1" class="table table-border">
+                                <tr>
+                                    <th>Id</th>
+                                    <th> Name</th>
+                                    <th>Email</th>
+                                    <th>Subject</th>
+                                    <th>Message</th>
+                                    <th>Status</th>
+                                    </tr>
+                                    <% for(var i=0;i<data.length;i++){ %>
+                                        <tr>
+                                           <th><%= i+1 %></th>
+                                            <th><%=data[i].name %></th>
+                                            <th><%=data[i].email %></th>
+                                            <th><%=data[i].subject %></th>
+                                            <th><%=data[i].message %></th>
+                                           
+                                            <th>
+                                            
+                                                  <a href="/admin/pending_enq_confirm/<%=data[i].id %>"><button class="btn btn-success">Confirm</button></a>
+                                            </th>
+                                        </tr>
+                                    <% } %>
+                            </table>
+                            

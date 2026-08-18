@@ -1,0 +1,114 @@
+<%- include('header.ejs'); %>
+
+    <div class="dashboard-main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-title">
+            <h1>Services</h1>
+            <p>Available medical treatments &amp; procedures</p>
+          </div>
+        </div>
+        <div class="topbar-search">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" id="treatments-search" placeholder="Search treatments…" />
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-btn-wrap">
+            <button type="button" class="topbar-btn" data-notifications aria-label="Notifications"><i class="fa-solid fa-bell"></i></button>
+          </div>
+          <div class="profile-dropdown">
+            <button type="button" class="profile-trigger">
+              <img data-current-user-avatar src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=200&q=80" alt="" />
+              <span class="profile-name" data-current-user-name>System Admin</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="profile-menu">
+              <div class="profile-menu-header">
+                <strong data-current-user-name>System Admin</strong>
+                <span data-current-user-email>admin@medicare.com</span>
+              </div>
+              <a href="settings.html"><i class="fa-solid fa-gear"></i> Settings</a>
+              <div class="divider"></div>
+              <a href="login.html" class="danger logout-btn" data-logout="login.html"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dashboard-content">
+        <div class="page-toolbar">
+          <h2>All services <span class="badge badge-primary" id="treatments-count">0 of 0</span></h2>
+          <div class="page-toolbar-actions">
+            <select id="treatments-dept-filter" class="form-control" style="max-width:200px;">
+              <option value="all">All Departments</option>
+            </select>
+            
+           
+          </div>
+        </div>
+  <div class="">
+     <form action="/admin/services_save" method="post" enctype="multipart/form-data">
+      <div class="modal-body">
+        <input type="hidden" name="id" />
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="treat-name">Service Image <span class="required">*</span></label>
+            <input type="file" id="treat-name" name="simage" class="form-control" placeholder="MRI Image" required />
+          </div></div>
+         
+          <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="treat-name">Service Name <span class="required">*</span></label>
+            <input type="text" id="treat-name" name="sname" class="form-control" placeholder="MRI Scan" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="treat-description">Service Description</label>
+          <textarea id="treat-description" name="sdescription" class="form-control" rows="3" placeholder="Brief description of the treatment…"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline" data-modal-close>Cancel</button>
+        <button type="submit" class="btn btn-primary"><i class="fa-solid fa-floppy-disk"></i> Save Service</button>
+      </div>
+    </form>
+  </div>
+        <div class="table-wrapper">
+          <table class="table" id="treatments-table">
+            <thead>
+              <tr>
+                <th>Service Name</th>
+                <th>Description
+               <th>Image</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <sbody id="treatments-tbody">
+              <% for(var i=0;i<services.length;i++){ %>
+                <tr>
+                <td><%=services[i].sname%></td>
+                 <td><%=services[i].sdescription%></td>
+                 <td>
+                 <img src="/images/<%=services[i].simage%>" width="100" height="100">
+                 </td>
+                <td>
+                  <a href="/admin/services_delete/<%=services[i].sid %>"><button class="btn"><i class="fa fa-trash"></i></button></a>
+                   <a href="/admin/services_edit/<%=services[i].sid %>"><button class="btn"><i class="fa fa-pencil"></i></button></a>
+                </td>
+              </tr>
+                <% } %>
+            </sbody>
+          </table>
+        </div>
+        <div class="pagination" id="treatments-pagination"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Add / Edit Treatment Modal -->
+  
+
+  <div class="toast-container"></div>
+
+  <%- include('footer.ejs'); %>

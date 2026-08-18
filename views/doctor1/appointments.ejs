@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediCare Plus Doctor Panel — manage today's, upcoming, and completed appointments." />
+  <title>Appointments | Doctor Panel | MediCare Plus</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🏥</text></svg>" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="../css/main.css" />
+</head>
+<body class="dashboard-body" data-dashboard data-role="doctor" data-page="appointments" data-base-path="../">
+
+  <div class="dashboard-layout role-doctor" data-role="doctor">
+
+    <!-- ===================== SIDEBAR ===================== -->
+    <aside class="sidebar" id="sidebar">
+      <a href="dashboard.html" class="sidebar-brand">
+        <span class="logo-icon"><i class="fa-solid fa-hospital"></i></span>
+        <span class="sidebar-brand-text">Medi<span>Care</span> Plus</span>
+      </a>
+
+      <div class="sidebar-user">
+        <img src="" alt="Doctor" data-doctor-avatar />
+        <div class="sidebar-user-info">
+          <h5 data-doctor-name>Doctor</h5>
+          <span data-doctor-specialty>Specialty</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Doctor navigation">
+        <span class="nav-section-label">Overview</span>
+        <a href="dashboard.html" class="nav-item"><i class="fa-solid fa-gauge-high"></i><span class="nav-label">Dashboard</span></a>
+        <a href="profile.html" class="nav-item"><i class="fa-solid fa-user-doctor"></i><span class="nav-label">Profile</span></a>
+
+        <span class="nav-section-label">Patient Care</span>
+        <a href="appointments.html" class="nav-item active">
+          <i class="fa-solid fa-calendar-check"></i><span class="nav-label">Appointments</span>
+          <span class="nav-badge" data-badge="pending-count" style="display:none;"></span>
+        </a>
+        <a href="patients.html" class="nav-item"><i class="fa-solid fa-hospital-user"></i><span class="nav-label">Patients</span></a>
+        <a href="treatment.html" class="nav-item"><i class="fa-solid fa-notes-medical"></i><span class="nav-label">Treatment Notes</span></a>
+        <a href="prescription.html" class="nav-item"><i class="fa-solid fa-file-prescription"></i><span class="nav-label">Prescriptions</span></a>
+        <a href="reports.html" class="nav-item"><i class="fa-solid fa-file-medical"></i><span class="nav-label">Reports</span></a>
+
+        <span class="nav-section-label">Planning</span>
+        <a href="schedule.html" class="nav-item"><i class="fa-solid fa-calendar-days"></i><span class="nav-label">Schedule</span></a>
+        <a href="dashboard.html#notifications" class="nav-item"><i class="fa-solid fa-bell"></i><span class="nav-label">Notifications</span></a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <a href="../index.html" class="nav-item"><i class="fa-solid fa-globe"></i><span class="nav-label">Website</span></a>
+        <a href="../login.html" data-logout="../login.html" class="nav-item"><i class="fa-solid fa-right-from-bracket"></i><span class="nav-label">Logout</span></a>
+      </div>
+    </aside>
+
+    <div class="sidebar-overlay"></div>
+
+    <!-- ===================== MAIN ===================== -->
+    <div class="dashboard-main">
+
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="sidebar-toggle" aria-label="Toggle sidebar"><i class="fa-solid fa-bars"></i></button>
+          <div class="topbar-title">
+            <h1>Appointments</h1>
+            <p>Review, approve, and track your patient visits</p>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <div class="topbar-btn-wrap" data-notif-wrap>
+            <button type="button" class="topbar-btn" data-notif-toggle aria-label="Notifications">
+              <i class="fa-solid fa-bell"></i>
+              <span class="notif-badge" data-notif-count></span>
+            </button>
+            <div class="notif-dropdown" data-notif-panel></div>
+          </div>
+          <div class="profile-dropdown">
+            <button type="button" class="profile-trigger">
+              <img src="" alt="Doctor" data-doctor-avatar />
+              <span class="profile-name" data-doctor-name>Doctor</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="profile-menu">
+              <div class="profile-menu-header">
+                <strong data-doctor-name>Doctor</strong>
+                <span data-doctor-specialty>Specialty</span>
+              </div>
+              <a href="profile.html"><i class="fa-solid fa-user"></i> My Profile</a>
+              <a href="schedule.html"><i class="fa-solid fa-calendar-days"></i> My Schedule</a>
+              <div class="divider"></div>
+              <a href="../login.html" data-logout="../login.html" class="danger"><i class="fa-solid fa-right-from-bracket"></i> Logout</a>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="dashboard-content">
+
+        <div class="page-toolbar">
+          <h2>Manage Appointments</h2>
+          <div class="page-toolbar-actions">
+            <button type="button" class="btn btn-outline btn-sm" data-export-csv="[data-appt-panel='today'] table" data-filename="today-appointments.csv">
+              <i class="fa-solid fa-download"></i> Export Today
+            </button>
+          </div>
+        </div>
+
+        <div class="dashboard-panel">
+          <div class="dashboard-panel-body">
+            <div class="tabs" data-tabs>
+              <button type="button" class="tab-btn active" data-tab="today">Today <span data-count="today">0</span></button>
+              <button type="button" class="tab-btn" data-tab="upcoming">Upcoming <span data-count="upcoming">0</span></button>
+              <button type="button" class="tab-btn" data-tab="completed">Completed <span data-count="completed">0</span></button>
+              <button type="button" class="tab-btn" data-tab="cancelled">Cancelled <span data-count="cancelled">0</span></button>
+            </div>
+
+            <div class="tab-panel active" data-tab-panel="today" data-appt-panel="today"></div>
+            <div class="tab-panel" data-tab-panel="upcoming" data-appt-panel="upcoming" hidden></div>
+            <div class="tab-panel" data-tab-panel="completed" data-appt-panel="completed" hidden></div>
+            <div class="tab-panel" data-tab-panel="cancelled" data-appt-panel="cancelled" hidden></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/data.js"></script>
+  <script src="../js/auth.js"></script>
+  <script src="../js/components.js"></script>
+  <script src="../js/appointment.js"></script>
+  <script src="../js/dashboard.js"></script>
+  <script src="../js/main.js"></script>
+  <script src="../js/doctor.js"></script>
+</body>
+</html>
